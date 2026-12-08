@@ -24,27 +24,31 @@ sales_data = [
 
 def total_sales_by_product(data, product_key):
     """Calculates the total sales of a specific product in 30 days."""
-    pass
+    return sum(day[product_key] for day in data)
 
 
 def average_daily_sales(data, product_key):
     """Calculates the average daily sales of a specific product."""
-    pass
-
+    return total_sales_by_product(data, product_key) / len(data)
 
 def best_selling_day(data):
     """Finds the day with the highest total sales."""
-    pass
+    return max(data, key=lambda day: day["product_a"] + day["product_b"] + day["product_c"])
 
 
 def days_above_threshold(data, product_key, threshold):
     """Counts how many days the sales of a product exceeded a given threshold."""
-    pass
+    return sum(1 for day in data if day[product_key] > threshold)
 
 
 def top_product(data):
     """Determines which product had the highest total sales in 30 days."""
-    pass
+    totals = {
+        "product_a": total_sales_by_product(data, "product_a"),
+        "product_b": total_sales_by_product(data, "product_b"),
+        "product_c": total_sales_by_product(data, "product_c")
+    }
+    return max(totals, key=totals.get)
 
 
 
